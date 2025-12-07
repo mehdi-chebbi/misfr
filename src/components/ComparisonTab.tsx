@@ -104,7 +104,7 @@ export default function ComparisonTab({ onLoadComparison, isLoading = false, has
         {/* Date 1 Selection */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            📅 Period 1 (Start Date)
+            Image 1
           </label>
           <input
             type="date"
@@ -114,15 +114,13 @@ export default function ComparisonTab({ onLoadComparison, isLoading = false, has
             max={new Date().toISOString().split('T')[0]}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <p className="text-xs text-gray-500 mt-1">
-            Will use: {date1} to {date1 ? new Date(new Date(date1).getTime() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] : ''}
-          </p>
+        
         </div>
 
         {/* Date 2 Selection */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            📅 Period 2 (Start Date)
+            Image 2
           </label>
           <input
             type="date"
@@ -132,9 +130,7 @@ export default function ComparisonTab({ onLoadComparison, isLoading = false, has
             max={new Date().toISOString().split('T')[0]}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <p className="text-xs text-gray-500 mt-1">
-            Will use: {date2} to {date2 ? new Date(new Date(date2).getTime() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] : ''}
-          </p>
+       
         </div>
 
         {/* Cloud Coverage */}
