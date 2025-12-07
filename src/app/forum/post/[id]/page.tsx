@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/contexts/AuthContext'
-import { ArrowLeft, MessageSquare, User, Calendar, Eye, Edit3, Trash2, Send, Loader2 } from 'lucide-react'
+import { ArrowLeft, User, Calendar, Eye, Edit3, Trash2, Send, Loader2, MessageCircle, Leaf, Award, Users, TrendingUp } from 'lucide-react'
 
 interface Reply {
   id: number
@@ -73,8 +73,7 @@ export default function ForumPostPage() {
     }
   }
 
-  const handleReply = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleReply = async () => {
     if (!user || !replyContent.trim()) return
 
     setSubmittingReply(true)
@@ -94,7 +93,6 @@ export default function ForumPostPage() {
       if (data.success) {
         setReplies([...replies, data.reply])
         setReplyContent('')
-        // Update post reply count
         if (post) {
           setPost({
             ...post,
@@ -185,260 +183,320 @@ export default function ForumPostPage() {
     })
   }
 
-  const getCategoryColor = (color: string) => {
+  const getCategoryBadge = (color: string) => {
     const colorMap: { [key: string]: string } = {
-      blue: 'bg-blue-100 text-blue-800 border-blue-200',
-      orange: 'bg-orange-100 text-orange-800 border-orange-200',
-      green: 'bg-green-100 text-green-800 border-green-200',
-      purple: 'bg-purple-100 text-purple-800 border-purple-200',
-      indigo: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-      emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+      blue: 'bg-blue-50 text-blue-700 border border-blue-200',
+      orange: 'bg-orange-50 text-orange-700 border border-orange-200',
+      green: 'bg-green-50 text-green-700 border border-green-200',
+      purple: 'bg-purple-50 text-purple-700 border border-purple-200',
+      indigo: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+      emerald: 'bg-emerald-50 text-emerald-700 border border-emerald-200'
     }
-    return colorMap[color] || 'bg-gray-100 text-gray-800 border-gray-200'
+    return colorMap[color] || 'bg-gray-50 text-gray-700 border border-gray-200'
   }
 
   const canEditPost = user && post && (user.email === post.author_name || user.role === 'admin')
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 flex items-center justify-center">
+        <div className="relative">
+          <div className="animate-spin rounded-full h-16 w-16 border-4 border-emerald-200"></div>
+          <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-emerald-600 absolute top-0"></div>
+        </div>
       </div>
     )
   }
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 flex items-center justify-center">
-        <div className="text-center">
-          <MessageSquare className="w-16 h-16 mx-auto text-gray-400 mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Post not found</h2>
-          <p className="text-gray-600 mb-4">The post you're looking for doesn't exist or has been deleted.</p>
+      <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 flex items-center justify-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center bg-white rounded-3xl shadow-xl p-12"
+        >
+          <div className="bg-emerald-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+            <MessageCircle className="w-12 h-12 text-emerald-600" />
+          </div>
+          <h2 className="text-3xl font-bold text-gray-900 mb-3">Post Not Found</h2>
+          <p className="text-gray-600 text-lg mb-6">This discussion doesn't exist or has been removed.</p>
           <Link href="/forum">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold"
+              className="bg-gradient-to-r from-emerald-600 to-green-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg"
             >
               Back to Forum
             </motion.button>
           </Link>
-        </div>
+        </motion.div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
+      {/* Hero Header */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjEiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
-            <Link href="/forum" className="flex items-center text-emerald-600 hover:text-emerald-700">
-              <ArrowLeft className="w-5 h-5 mr-2" />
-              Back to Forum
+            <Link href="/forum" className="inline-flex items-center text-white hover:text-emerald-100 transition-colors group">
+              <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
+              <span className="font-semibold">Back to Discussions</span>
             </Link>
             
-            {canEditPost && (
-              <div className="flex space-x-2">
-                {!editingPost && (
-                  <>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={startEditing}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium flex items-center"
-                    >
-                      <Edit3 className="w-4 h-4 mr-2" />
-                      Edit
-                    </motion.button>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={handleDeletePost}
-                      className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium flex items-center"
-                    >
-                      <Trash2 className="w-4 h-4 mr-2" />
-                      Delete
-                    </motion.button>
-                  </>
-                )}
+            {canEditPost && !editingPost && (
+              <div className="flex gap-2">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={startEditing}
+                  className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-4 py-2 rounded-xl font-semibold flex items-center gap-2 border border-white/30"
+                >
+                  <Edit3 className="w-4 h-4" />
+                  Edit
+                </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleDeletePost}
+                  className="bg-red-500/90 backdrop-blur-sm hover:bg-red-600 text-white px-4 py-2 rounded-xl font-semibold flex items-center gap-2"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Delete
+                </motion.button>
               </div>
             )}
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Post */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-xl shadow-lg p-8 mb-8"
-        >
-          {/* Post Header */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center">
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium mr-3 ${getCategoryColor(post.category_color)}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Content - Left Side */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Main Post */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-white rounded-3xl shadow-xl p-8"
+            >
+              {/* Post Meta */}
+              <div className="flex items-center gap-3 mb-6 flex-wrap">
+                <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-bold ${getCategoryBadge(post.category_color)}`}>
                   {post.category_name}
                 </span>
-                <span className="text-gray-500 text-sm">
+                <div className="flex items-center text-gray-500 text-sm gap-1.5">
+                  <Calendar className="w-4 h-4" />
                   {formatDate(post.created_at)}
-                </span>
-              </div>
-              
-              <div className="flex items-center text-gray-500 text-sm">
-                <Eye className="w-4 h-4 mr-1" />
-                <span>{post.views} views</span>
-              </div>
-            </div>
-
-            {editingPost ? (
-              <input
-                type="text"
-                value={editTitle}
-                onChange={(e) => setEditTitle(e.target.value)}
-                className="text-2xl font-bold text-gray-900 w-full mb-4 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
-              />
-            ) : (
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">{post.title}</h1>
-            )}
-          </div>
-
-          {/* Post Content */}
-          {editingPost ? (
-            <textarea
-              value={editContent}
-              onChange={(e) => setEditContent(e.target.value)}
-              rows={10}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent mb-4"
-            />
-          ) : (
-            <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed mb-6">
-              {post.content.split('\n').map((paragraph, index) => (
-                <p key={index} className="mb-4">{paragraph}</p>
-              ))}
-            </div>
-          )}
-
-          {/* Post Author */}
-          <div className="flex items-center justify-between border-t pt-4">
-            <div className="flex items-center">
-              <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center mr-3">
-                <User className="w-5 h-5 text-emerald-600" />
-              </div>
-              <div>
-                <div className="font-semibold text-gray-900">
-                  {post.author_name} {post.author_last_name}
-                </div>
-                <div className="text-sm text-gray-600">
-                  {post.author_institution && `${post.author_institution} • `}
-                  {post.author_role}
                 </div>
               </div>
-            </div>
 
-            {editingPost && (
-              <div className="flex space-x-2">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleEditPost}
-                  disabled={submittingEdit}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-medium flex items-center disabled:opacity-50"
-                >
-                  {submittingEdit ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
-                  {submittingEdit ? 'Saving...' : 'Save'}
-                </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={cancelEditing}
-                  className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-medium"
-                >
-                  Cancel
-                </motion.button>
-              </div>
-            )}
-          </div>
-        </motion.div>
+              {/* Post Title */}
+              {editingPost ? (
+                <input
+                  type="text"
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  className="text-3xl font-bold text-gray-900 w-full mb-6 px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                />
+              ) : (
+                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">{post.title}</h1>
+              )}
 
-        {/* Reply Form */}
-        {user && !editingPost && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-xl shadow-lg p-6 mb-8"
-          >
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">Leave a Reply</h3>
-            <form onSubmit={handleReply}>
-              <textarea
-                value={replyContent}
-                onChange={(e) => setReplyContent(e.target.value)}
-                placeholder="Share your thoughts..."
-                rows={4}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent mb-4"
-                required
-              />
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={submittingReply || !replyContent.trim()}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {submittingReply ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <Send className="w-5 h-5 mr-2" />}
-                {submittingReply ? 'Posting...' : 'Post Reply'}
-              </motion.button>
-            </form>
-          </motion.div>
-        )}
-
-        {/* Replies */}
-        {replies.length > 0 && (
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">
-              {replies.length} {replies.length === 1 ? 'Reply' : 'Replies'}
-            </h3>
-            
-            {replies.map((reply, index) => (
-              <motion.div
-                key={reply.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-xl shadow-md p-6"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center">
-                    <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center mr-3">
-                      <User className="w-4 h-4 text-emerald-600" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">
-                        {reply.author_name} {reply.author_last_name}
-                      </div>
-                      <div className="text-sm text-gray-600">
-                        {reply.author_institution && `${reply.author_institution} • `}
-                        {reply.author_role}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    {formatDate(reply.created_at)}
-                  </div>
-                </div>
-
-                <div className="prose prose max-w-none text-gray-700 leading-relaxed">
-                  {reply.content.split('\n').map((paragraph, index) => (
+              {/* Post Content */}
+              {editingPost ? (
+                <textarea
+                  value={editContent}
+                  onChange={(e) => setEditContent(e.target.value)}
+                  rows={12}
+                  className="w-full px-5 py-4 text-lg border-2 border-gray-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 mb-6 resize-vertical"
+                />
+              ) : (
+                <div className="text-gray-700 text-lg leading-relaxed mb-8">
+                  {post.content.split('\n').map((paragraph, index) => (
                     <p key={index} className="mb-4">{paragraph}</p>
                   ))}
                 </div>
-              </motion.div>
-            ))}
+              )}
+
+              {/* Edit Actions */}
+              {editingPost && (
+                <div className="flex gap-3 pt-6 border-t-2 border-gray-100">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleEditPost}
+                    disabled={submittingEdit}
+                    className="bg-gradient-to-r from-emerald-600 to-green-600 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 disabled:opacity-50"
+                  >
+                    {submittingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                    {submittingEdit ? 'Saving...' : 'Save Changes'}
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={cancelEditing}
+                    className="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-bold"
+                  >
+                    Cancel
+                  </motion.button>
+                </div>
+              )}
+            </motion.div>
+
+            {/* Replies Section */}
+            {replies.length > 0 && (
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="bg-gradient-to-r from-emerald-600 to-green-600 p-3 rounded-2xl">
+                    <MessageCircle className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    {replies.length} {replies.length === 1 ? 'Reply' : 'Replies'}
+                  </h3>
+                </div>
+                
+                <div className="space-y-4">
+                  {replies.map((reply, index) => (
+                    <motion.div
+                      key={reply.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow p-6"
+                    >
+                                              <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="bg-gradient-to-br from-emerald-500 to-green-500 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold">
+                            {reply.author_name ? reply.author_name.charAt(0).toUpperCase() : 'U'}
+                          </div>
+                          <div>
+                            <div className="font-bold text-gray-900">
+                              {reply.author_name || 'User'} {reply.author_last_name || ''}
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              {reply.author_institution && `${reply.author_institution} • `}
+                              {reply.author_role || 'Member'}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-sm text-gray-500 flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5" />
+                          {formatDate(reply.created_at)}
+                        </div>
+                      </div>
+
+                      <div className="text-gray-700 leading-relaxed">
+                        {reply.content.split('\n').map((paragraph, index) => (
+                          <p key={index} className="mb-3">{paragraph}</p>
+                        ))}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        )}
+
+          {/* Sticky Sidebar - Right Side */}
+          <div className="lg:col-span-1">
+            <div className="sticky top-8 space-y-6">
+              {/* Author Card */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="bg-white rounded-2xl shadow-lg p-6"
+              >
+                <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <User className="w-5 h-5 text-emerald-600" />
+                  Author
+                </h3>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-gradient-to-br from-emerald-500 to-green-500 w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                    {post.author_name ? post.author_name.charAt(0).toUpperCase() : 'U'}
+                  </div>
+                  <div>
+                    <div className="font-bold text-gray-900">
+                      {post.author_name || 'User'} {post.author_last_name || ''}
+                    </div>
+                    <div className="text-sm text-gray-600">{post.author_role || 'Member'}</div>
+                  </div>
+                </div>
+                {post.author_institution && (
+                  <div className="pt-4 border-t border-gray-100">
+                    <div className="text-sm text-gray-600 mb-1">Institution</div>
+                    <div className="font-semibold text-gray-900">{post.author_institution}</div>
+                  </div>
+                )}
+              </motion.div>
+
+              {/* Stats Card */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl shadow-lg p-6 text-white"
+              >
+                <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5" />
+                  Discussion Stats
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Eye className="w-5 h-5 text-emerald-100" />
+                      <span className="text-emerald-100">Views</span>
+                    </div>
+                    <span className="text-2xl font-bold">{post.views}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <MessageCircle className="w-5 h-5 text-emerald-100" />
+                      <span className="text-emerald-100">Replies</span>
+                    </div>
+                    <span className="text-2xl font-bold">{post.reply_count}</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Quick Reply Card */}
+              {user && !editingPost && (
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="bg-white rounded-2xl shadow-lg p-6"
+                >
+                  <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <Leaf className="w-5 h-5 text-emerald-600" />
+                    Quick Reply
+                  </h3>
+                  <textarea
+                    value={replyContent}
+                    onChange={(e) => setReplyContent(e.target.value)}
+                    placeholder="Share your thoughts..."
+                    rows={4}
+                    className="w-full px-4 py-3 text-sm border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 mb-3 resize-none"
+                  />
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={handleReply}
+                    disabled={submittingReply || !replyContent.trim()}
+                    className="w-full bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {submittingReply ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+                    {submittingReply ? 'Posting...' : 'Post Reply'}
+                  </motion.button>
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
