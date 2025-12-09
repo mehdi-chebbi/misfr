@@ -416,8 +416,7 @@ className="absolute bottom-8 left-1/2 transform -translate-x-1/2 -ml-14 flex fle
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 </div>
-                <span className="text-2xl font-bold">Misbar Africa</span>
-              </div>
+<Link href="/pricing" className="text-2xl font-bold">Misbar Africa</Link>              </div>
               <p className="text-gray-400 leading-relaxed">
                 Advanced geospatial intelligence platform powered by Copernicus satellite data for environmental monitoring and conservation.
               </p>
