@@ -70,6 +70,134 @@ export default function MapCore({
         attribution: '© OpenTopoMap contributors',
         crossOrigin: true,
       }),
+      'OpenStreetMapfrance': L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap ',
+        crossOrigin: true,
+      }),
+      'OpenStreetMap_HOT': L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap',
+        crossOrigin: true,
+      }),
+      'Stadia_StamenTonerDark': L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_toner_dark/{z}/{x}/{y}{r}.png', {
+        attribution: '© Stadia Stamen Toner Dark',
+        crossOrigin: true,
+      }),
+      'Stadia_StamenWatercoloc': L.tileLayer('https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.png', {
+        attribution: '©  Stadia Stamen Watercolor',
+        crossOrigin: true,
+      }),
+   'Esri_WorldImagery': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  attribution: '© Esri',
+  crossOrigin: true,
+}),
+'S2_Cloudless': L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg', {
+  attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024)',
+  crossOrigin: true,
+}),
+'GPW_Population_Density': L.tileLayer(
+  'https://earth.gov/ghgcenter/api/raster/collections/sedac-popdensity-yeargrid5yr-v4.11/items/sedac-popdensity-yeargrid5yr-v4.11-gpw_v4_population_density_rev11_2020_30_sec_2020/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?assets=population-density&colormap_name=rainbow&rescale=0,1000',
+  {
+    attribution: '© NASA SEDAC',
+    crossOrigin: true,
+  }
+),
+'ESA_WorldCover_2020': L.tileLayer.wms('https://services.terrascope.be/wms/v2', {
+  layers: 'WORLDCOVER_2020_MAP',
+  format: 'image/png',
+  attribution: '© ESA WorldCover 2020',
+  crossOrigin: true,
+}),
+'ESA_WorldCover_2021': L.tileLayer.wms('https://services.terrascope.be/wms/v2', {
+  layers: 'WORLDCOVER_2021_MAP',
+  format: 'image/png',
+  attribution: '© ESA WorldCover 2021',
+  crossOrigin: true,
+}),
+'SoilGrids_pH': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/phh2o.map', {
+  layers: 'phh2o_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_OrganicCarbon': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/soc.map', {
+  layers: 'soc_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_Clay': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/clay.map', {
+  layers: 'clay_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_Sand': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/sand.map', {
+  layers: 'sand_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_Silt': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/silt.map', {
+  layers: 'silt_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_BulkDensity': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/bdod.map', {
+  layers: 'bdod_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_CEC': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/cec.map', {
+  layers: 'cec_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'SoilGrids_Nitrogen': L.tileLayer.wms('https://maps.isric.org/mapserv?map=/map/nitrogen.map', {
+  layers: 'nitrogen_0-5cm_mean',
+  format: 'image/png',
+  attribution: '© ISRIC SoilGrids',
+  crossOrigin: true,
+}),
+'GEBCO_Latest': L.tileLayer.wms('https://wms.gebco.net/mapserv', {
+  layers: 'gebco_latest',
+  format: 'image/jpeg',
+  attribution: '© GEBCO',
+  crossOrigin: true,
+}),
+'GEBCO_Latest_Flat': L.tileLayer.wms('https://wms.gebco.net/mapserv', {
+  layers: 'gebco_latest_2',
+  format: 'image/jpeg',
+  attribution: '© GEBCO',
+  crossOrigin: true,
+}),
+'GEBCO_Sub_Ice': L.tileLayer.wms('https://wms.gebco.net/mapserv', {
+  layers: 'gebco_latest_sub_ice_topo',
+  format: 'image/jpeg',
+  attribution: '© GEBCO',
+  crossOrigin: true,
+}),
+'GEBCO_2025': L.tileLayer.wms('https://wms.gebco.net/2025/mapserv', {
+  layers: 'gebco_2025_2',
+  format: 'image/jpeg',
+  attribution: '© GEBCO 2025',
+  crossOrigin: true,
+}),
+ 'Macrostrat_Geology': L.tileLayer('https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png', {
+  attribution: '© Macrostrat - CC BY 4.0',
+  crossOrigin: true,
+  maxZoom: 9,
+}), 
+
+'NASA_Black_Marble_2012': L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2012-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png', {
+  attribution: '© NASA Black Marble',
+  crossOrigin: true,
+  maxZoom: 8,
+}),
+   
+
     }
   }, [])
 
