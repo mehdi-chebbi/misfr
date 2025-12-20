@@ -117,7 +117,7 @@ The app includes console logging to help debug drawing issues:
 ### API Integration
 The application integrates with the Copernicus Data Space Ecosystem WMS API:
 ```
-https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604
+https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c
 ```
 
 ### Key WMS Parameters

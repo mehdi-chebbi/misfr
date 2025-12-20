@@ -22,7 +22,6 @@ export default function CinemaModal({
   layer,
   locationName = "Selected Area"
 }: CinemaModalProps) {
-  const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const modalRef = useRef<HTMLDivElement>(null)
@@ -32,19 +31,25 @@ export default function CinemaModal({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
       onClose()
-    } else if (e.key === 'ArrowLeft' && selectedImage !== null) {
-      setSelectedImage(Math.max(0, selectedImage - 1))
-    } else if (e.key === 'ArrowRight' && selectedImage !== null) {
-      setSelectedImage(Math.min(images.length - 1, selectedImage + 1))
+    } else if (e.key === 'ArrowLeft') {
+      setCurrentImageIndex(prev => Math.max(0, prev - 1))
+    } else if (e.key === 'ArrowRight') {
+      setCurrentImageIndex(prev => Math.min(images.length - 1, prev + 1))
     }
   }
 
-  // Auto-cycling logic for motion
+  // Auto-cycling logic for motion (no loop)
   useEffect(() => {
     if (!isPlaying || images.length === 0) return
 
     const interval = setInterval(() => {
-      setCurrentImageIndex(prev => (prev + 1) % images.length)
+      setCurrentImageIndex(prev => {
+        if (prev >= images.length - 1) {
+          setIsPlaying(false) // Stop playing when reaching the end
+          return prev
+        }
+        return prev + 1
+      })
     }, 1500) // Change image every 1.5 seconds
 
     return () => clearInterval(interval)
@@ -53,11 +58,11 @@ export default function CinemaModal({
   const toggleMotion = () => {
     if (isPlaying) {
       setIsPlaying(false)
-      setSelectedImage(null)
     } else {
       setIsPlaying(true)
-      setSelectedImage(0)
-      setCurrentImageIndex(0)
+      if (currentImageIndex >= images.length - 1) {
+        setCurrentImageIndex(0) // Reset to beginning if at the end
+      }
     }
   }
 
@@ -97,69 +102,6 @@ export default function CinemaModal({
               </div>
 
               <div className="flex items-center space-x-1">
-                {/* Period Info - Only show when in single image view */}
-                {(selectedImage !== null || isPlaying) && (
-                  <div className="text-center mr-2">
-                    <h3 className="text-sm font-semibold text-gray-800">
-                      {isPlaying ? `Period ${currentImageIndex + 1} of ${images.length}` : `Period ${selectedImage! + 1} of ${images.length}`}
-                    </h3>
-                    <p className="text-xs text-gray-600">
-                      {isPlaying ? images[currentImageIndex].date : images[selectedImage!].date}
-                    </p>
-                    {isPlaying && (
-                      <div className="flex items-center justify-center mt-1 space-x-1">
-                        {[...Array(images.length)].map((_, i) => (
-                          <div
-                            key={i}
-                            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                              i === currentImageIndex ? 'bg-purple-600' : 'bg-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Motion Button */}
-                <button
-                  onClick={toggleMotion}
-                  className={`flex items-center space-x-1 px-2 py-1 rounded-md transition-colors ${
-                    isPlaying 
-                      ? 'bg-purple-600 text-white hover:bg-purple-700' 
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                  title={isPlaying ? 'Stop Motion' : 'Start Motion'}
-                >
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {isPlaying ? (
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    ) : (
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                    )}
-                  </svg>
-                  <span className="text-xs font-medium">
-                    {isPlaying ? 'Stop' : 'Motion'}
-                  </span>
-                </button>
-
-                {/* Back to Grid Button - Only show when in single image view */}
-                {(selectedImage !== null || isPlaying) && (
-                  <button
-                    onClick={() => {
-                      setSelectedImage(null)
-                      setIsPlaying(false)
-                    }}
-                    className="flex items-center space-x-1 text-gray-600 hover:text-gray-800 transition-colors px-2 py-1 rounded-md hover:bg-gray-100"
-                    title="Back to Grid"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                    <span className="text-xs font-medium">Back</span>
-                  </button>
-                )}
-
                 {/* Close Button */}
                 <button
                   onClick={onClose}
@@ -173,68 +115,134 @@ export default function CinemaModal({
             </div>
           </div>
 
-          {/* Main Content */}
-          <div className="flex-1 overflow-hidden p-2">
-            {selectedImage !== null || isPlaying ? (
-              /* Single Image View */
-              <div className="h-full flex items-center justify-center">
+          {/* Main Content - Only Single Image View */}
+          <div className="flex-1 overflow-hidden p-2 flex flex-col">
+            <div className="flex-1 flex flex-col">
+              <div className="flex-1 flex items-center justify-center">
                 <div className="bg-gray-100 rounded-lg overflow-auto shadow-lg border border-gray-200 w-full h-full flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center p-2">
-                    <img
-                      src={isPlaying ? images[currentImageIndex].url : images[selectedImage!].url}
-                      alt={`Time series image ${isPlaying ? currentImageIndex + 1 : selectedImage! + 1}`}
-                      className="max-w-full max-h-full object-contain transition-opacity duration-300"
-                    />
+                  <div className="flex items-center justify-center p-2">
+                    <div className="relative" style={{ width: '400px', height: '400px' }}>
+                      <img
+                        src={images[currentImageIndex].url}
+                        alt={`Time series image ${currentImageIndex + 1}`}
+                        className="w-full h-full object-contain transition-opacity duration-300 rounded-lg"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-            ) : (
-              /* Grid View */
-              <div className="h-full flex flex-col">
-                <div className="text-center mb-2 flex-shrink-0">
-                  <h3 className="text-base font-semibold text-gray-800">
-                    {images.length} Time Periods
-                  </h3>
-                  <p className="text-xs text-gray-600">
-                    Click any image to view in detail • Use arrow keys to navigate
-                  </p>
-                </div>
+              
+              {/* Playback Control Bar */}
+              <div className="bg-white border-t border-gray-200 p-4 flex-shrink-0">
+                <div className="flex items-center space-x-4">
+                  {/* Play/Pause Button */}
+                  <button
+                    onClick={toggleMotion}
+                    className={`flex items-center justify-center w-10 h-10 rounded-full transition-colors ${
+                      isPlaying 
+                        ? 'bg-purple-600 text-white hover:bg-purple-700' 
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                    title={isPlaying ? 'Pause' : 'Play'}
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      {isPlaying ? (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      ) : (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                      )}
+                    </svg>
+                  </button>
 
-                <div className="flex-1 overflow-y-auto cinema-scrollbar">
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 p-2">
-                    {images.map((image, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className="cursor-pointer group"
-                        onClick={() => setSelectedImage(index)}
-                      >
-                        <div className="relative overflow-hidden rounded-lg border-2 border-gray-200 hover:border-purple-400 transition-all duration-300 shadow-md hover:shadow-xl">
-                          <div className="aspect-square bg-gray-100">
-                            <img
-                              src={image.url}
-                              alt={`Time series period ${index + 1}`}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <div className="absolute bottom-0 left-0 right-0 p-2 text-white">
-                              <div className="text-xs font-semibold">Period {index + 1}</div>
-                              <div className="text-xs">{image.date}</div>
-                            </div>
-                          </div>
-                          <div className="absolute top-2 left-2 bg-purple-600 text-white text-xs px-2 py-1 rounded-full">
-                            {index + 1}
-                          </div>
-                        </div>
-                      </motion.div>
+                  {/* Date Display */}
+                  <div className="flex-1 text-center">
+                    <div className="text-sm font-semibold text-gray-800">
+                      {images[currentImageIndex].date}
+                    </div>
+                    <div className="text-xs text-gray-600">
+                      Period {currentImageIndex + 1} of {images.length}
+                    </div>
+                  </div>
+
+                  {/* Progress Dots */}
+                  <div className="flex items-center space-x-1">
+                    {[...Array(images.length)].map((_, i) => (
+                      <div
+                        key={i}
+                        className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
+                          i === currentImageIndex 
+                            ? 'bg-purple-600' 
+                            : 'bg-gray-300 hover:bg-gray-400'
+                        }`}
+                        onClick={() => {
+                          setCurrentImageIndex(i)
+                          setIsPlaying(false) // Stop playing when manually selecting
+                        }}
+                        title={`Period ${i + 1}: ${images[i].date}`}
+                      />
                     ))}
                   </div>
                 </div>
+
+                {/* Segmented Timeline */}
+                <div className="mt-3">
+                  <div className="bg-gray-100 rounded-full p-1 flex items-center space-x-1 overflow-x-auto scrollbar-hide">
+                    {/* Left Arrow */}
+                    <button
+                      onClick={() => {
+                        const newIndex = Math.max(0, currentImageIndex - 1)
+                        setCurrentImageIndex(newIndex)
+                        setIsPlaying(false) // Stop playing when manually navigating
+                      }}
+                      disabled={currentImageIndex === 0}
+                      className="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+
+                    {/* Timeline Segments */}
+                    <div className="flex-1 flex items-center justify-between space-x-1 px-1">
+                      {images.map((image, index) => {
+                        const isActive = index === currentImageIndex
+                        return (
+                          <button
+                            key={index}
+                            onClick={() => {
+                              setCurrentImageIndex(index)
+                              setIsPlaying(false) // Stop playing when manually selecting
+                            }}
+                            className={`flex-1 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 whitespace-nowrap ${
+                              isActive
+                                ? 'bg-purple-600 text-white shadow-md'
+                                : 'bg-transparent text-gray-600 hover:bg-gray-200'
+                            }`}
+                          >
+                            {image.date}
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    {/* Right Arrow */}
+                    <button
+                      onClick={() => {
+                        const newIndex = Math.min(images.length - 1, currentImageIndex + 1)
+                        setCurrentImageIndex(newIndex)
+                        setIsPlaying(false) // Stop playing when manually navigating
+                      }}
+                      disabled={currentImageIndex === images.length - 1}
+                      className="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </motion.div>
       </div>

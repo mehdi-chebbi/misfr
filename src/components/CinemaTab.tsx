@@ -21,13 +21,32 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
   const [cloudPercentage, setCloudPercentage] = useState<number>(20)
   const [imagesPerPeriod, setImagesPerPeriod] = useState<number>(5)
 
-  const dataLayers = [
-    { value: 'NDVI-L2A', label: '🌿 NDVI - Vegetation Index', description: 'Monitor plant health and growth' },
-    { value: 'NDWI-L2A', label: '💧 NDWI - Water Index', description: 'Detect water bodies and moisture' },
-    { value: 'GEOLOGY', label: '⛰️ Geology - Geological Data', description: 'Analyze rock and soil formations' },
-    { value: 'LAI_SAVI', label: '🍃 LAI/SAVI - Leaf Area Index', description: 'Measure vegetation density' },
-    { value: 'MOISTURE_INDEX', label: '💧 Moisture Index - Soil Moisture', description: 'Track water content in soil' }
-  ]
+const dataLayers = [
+  { value: 'NDVI-L2A', label: 'NDVI - Vegetation Index', description: 'Monitor plant health and growth' },
+  { value: 'NDWI-L2A', label: 'NDWI - Water Index', description: 'Detect water bodies and moisture' },
+  { value: 'GEOLOGY', label: 'Geology - Geological Data', description: 'Analyze rock and soil formations' },
+  { value: 'LAI_SAVI', label: 'LAI/SAVI - Leaf Area Index', description: 'Measure vegetation density' },
+  { value: 'MOISTURE_INDEX', label: 'Moisture Index - Soil Moisture', description: 'Track water content in soil' },
+
+  { value: 'TRUE_COLOR', label: 'True Color - Natural View', description: 'Visualize the Earth as seen by the human eye' },
+  { value: 'FALSE_COLOR', label: 'False Color - Vegetation Highlight', description: 'Enhance vegetation visibility and health' },
+  { value: 'FALSE_COLOR_URBAN', label: 'False Color (Urban)', description: 'Emphasize built-up and urban areas' },
+
+  { value: 'EVI-CUSTOM', label: 'EVI - Enhanced Vegetation Index', description: 'Improve vegetation analysis in dense areas' },
+  { value: 'SAVI-CUSTOM', label: 'SAVI - Soil Adjusted Vegetation Index', description: 'Reduce soil brightness effects on vegetation' },
+  { value: 'OSAVI', label: 'OSAVI - Optimized SAVI', description: 'Optimize vegetation detection over sparse cover' },
+  { value: 'NDRE', label: 'NDRE - Red Edge Index', description: 'Detect vegetation stress and chlorophyll content' },
+
+  { value: 'FARPAR', label: 'FAPAR - Photosynthetically Active Radiation', description: 'Estimate plant energy absorption for photosynthesis' },
+  { value: 'NDWIIII', label: 'NDWI - Water Content Index', description: 'Assess vegetation and surface water content' },
+
+  { value: 'NDBI', label: 'NDBI - Built-Up Index', description: 'Identify urban and developed areas' },
+  { value: 'BSI', label: 'BSI - Bare Soil Index', description: 'Detect exposed and sparsely vegetated soils' },
+
+  { value: 'NBR_RAW', label: 'NBR - Burn Ratio', description: 'Assess burned areas and fire impact' },
+  { value: 'DEFORESTATION', label: 'Deforestation - Forest Loss', description: 'Detect forest cover change over time' },
+]
+
 
   // Set default date range (last 30 days)
   useEffect(() => {
@@ -67,17 +86,15 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div>
-        <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center space-x-2">
-          <span className="text-2xl">🎬</span>
+        <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center space-x-2">
           <span>Time Series Cinema</span>
         </h3>
         
-        <div className="space-y-6">
+        <div className="space-y-3">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center space-x-2">
-              <span>📊</span>
+            <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
               <span>Data Layer</span>
             </label>
             <select 
@@ -92,15 +109,12 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
                 </option>
               ))}
             </select>
-            <p className="text-xs text-gray-500 mt-2 ml-2">
-              {dataLayers.find(l => l.value === layer)?.description}
-            </p>
+
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center space-x-2">
-                <span>📅</span>
+              <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
                 <span>Start Date</span>
               </label>
               <input
@@ -109,12 +123,11 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
                 max={new Date().toISOString().split('T')[0]}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/80 backdrop-blur-sm"
+                className="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/80 backdrop-blur-sm text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center space-x-2">
-                <span>📅</span>
+              <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
                 <span>End Date</span>
               </label>
               <input
@@ -123,14 +136,13 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
                 max={new Date().toISOString().split('T')[0]}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/80 backdrop-blur-sm"
+                className="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white/80 backdrop-blur-sm text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center space-x-2">
-              <span>🎞️</span>
+            <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
               <span>Number of Periods: <span id="cinema-periods-value" className="text-green-600 font-bold">{imagesPerPeriod}</span></span>
             </label>
             <div className="relative">
@@ -155,8 +167,7 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-3 flex items-center space-x-2">
-              <span>☁️</span>
+            <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
               <span>Cloud Coverage: <span id="cinema-cloud-value" className="text-green-600 font-bold">{cloudPercentage}</span>%</span>
             </label>
             <div className="relative">
@@ -174,11 +185,9 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
               />
               <div className="flex justify-between text-xs text-gray-500 mt-2">
                 <span className="flex items-center space-x-1">
-                  <span>☀️</span>
                   <span>Clear</span>
                 </span>
                 <span className="flex items-center space-x-1">
-                  <span>☁️</span>
                   <span>Cloudy</span>
                 </span>
               </div>
@@ -188,7 +197,7 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
           <button
             onClick={handleLoadCinema}
             disabled={isLoading || !hasDrawnArea || !startDate || !endDate}
-            className={`w-full py-4 px-6 rounded-2xl transition-all duration-300 font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center space-x-3 ${
+            className={`w-full py-2 px-4 rounded-lg transition-all duration-300 font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm ${
               hasDrawnArea && startDate && endDate && !isLoading
                 ? 'nature-button text-white'
                 : 'bg-gray-300 text-gray-500 cursor-not-allowed'
@@ -196,56 +205,38 @@ export default function CinemaTab({ onLoadCinema, isLoading = false, hasDrawnAre
           >
             {isLoading ? (
               <>
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
                 <span>Processing Time Series...</span>
               </>
             ) : (
               <>
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 16h4m10 0h4" />
                 </svg>
-                <span>🎬 Generate Time Series</span>
+                <span> Generate Time Series</span>
               </>
             )}
           </button>
 
           {hasDrawnArea && (!startDate || !endDate) && (
-            <div className="nature-card rounded-2xl p-5 border-l-4 border-yellow-500">
-              <div className="flex items-center space-x-3">
+            <div className="nature-card rounded-lg p-3 border-l-4 border-yellow-500">
+              <div className="flex items-center space-x-2">
                 <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl flex items-center justify-center">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="w-8 h-8 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-lg flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
                 </div>
                 <div className="flex-1">
-                  <p className="font-semibold text-gray-800">Select Date Range</p>
-                  <p className="text-sm text-gray-600 mt-1">Choose a start and end date to generate a time series of satellite images.</p>
+                  <p className="font-semibold text-gray-800 text-sm">Select Date Range</p>
+                  <p className="text-xs text-gray-600 mt-1">Choose a start and end date to generate a time series of satellite images.</p>
                 </div>
               </div>
             </div>
           )}
 
-          {startDate && endDate && (
-            <div className="nature-card rounded-2xl p-5 border-l-4 border-blue-500">
-              <div className="flex items-center space-x-3">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-gray-800">Time Series Info</p>
-                  <p className="text-sm text-gray-600 mt-1">
-                    The selected range will be divided into {imagesPerPeriod} periods, showing environmental changes over time.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          
         </div>
       </div>
     </div>

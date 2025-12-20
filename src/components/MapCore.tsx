@@ -41,7 +41,7 @@ export default function MapCore({
   // Initialize base maps
   useEffect(() => {
     baseMaps.current = {
-      'NDVI': L.tileLayer.wms('https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604', {
+      'NDVI': L.tileLayer.wms('https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c', {
         layers: 'NDVI-L2A',
         format: 'image/png',
         transparent: true,

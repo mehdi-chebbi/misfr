@@ -192,7 +192,7 @@ export default function MapComponent({ className = '' }: MapProps) {
     const ne = bounds.getNorthEast()
     const bbox = `${sw.lat},${sw.lng},${ne.lat},${ne.lng}`
 
-    const imageUrl = `https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604?` +
+    const imageUrl = `https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c?` +
       `SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${params.layer}` +
       `&BBOX=${bbox}&CRS=EPSG:4326&WIDTH=2500&HEIGHT=2500&FORMAT=image/png` +
       `&TIME=${formattedStartTime}/${formattedEndTime}&MAXCC=${params.cloudPercentage}`
@@ -348,7 +348,7 @@ export default function MapComponent({ className = '' }: MapProps) {
         const formattedEndTime = endDate.toISOString().split(".")[0] + "Z"
         
         // Recreate the WMS URL
-        const wmsUrl = `https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604?` +
+        const wmsUrl = `https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c?` +
 
           `SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${layer}` +
 
@@ -1077,7 +1077,7 @@ export default function MapComponent({ className = '' }: MapProps) {
 
       {/* Modern Sidebar */}
         <div 
-      className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl z-[1000] w-96 overflow-hidden"
+      className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl z-[1000] w-[28rem] overflow-hidden"
     >
       {/* Tab Headers */}
       <div className="flex border-b border-gray-200">

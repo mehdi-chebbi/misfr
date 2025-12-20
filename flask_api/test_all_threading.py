@@ -79,7 +79,7 @@ def create_test_data():
         'satellite_analysis': {
             'url': f"{FLASK_API_URL}/api/vision/analyze_satellite",
             'data': {
-                "wms_url": "https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=NDVI-L2A&BBOX=-0.5,44.5,0.5,45.5&CRS=EPSG:4326&WIDTH=500&HEIGHT=500&FORMAT=image/png&TIME=2024-01-01T00:00:00Z/2024-01-02T00:00:00Z&MAXCC=20",
+                "wms_url": "https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=NDVI-L2A&BBOX=-0.5,44.5,0.5,45.5&CRS=EPSG:4326&WIDTH=500&HEIGHT=500&FORMAT=image/png&TIME=2024-01-01T00:00:00Z/2024-01-02T00:00:00Z&MAXCC=20",
                 "layer": "NDVI",
                 "date_range": "Jan 1, 2024 to Jan 2, 2024",
                 "cloud_coverage": "20%",

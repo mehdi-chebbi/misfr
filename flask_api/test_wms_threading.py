@@ -21,7 +21,7 @@ def make_wms_request(request_id):
     
     # Sample WMS satellite image download request
     test_data = {
-        "wms_url": "https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=NDVI-L2A&BBOX=0,0,1,1&CRS=EPSG:4326&WIDTH=500&HEIGHT=500&FORMAT=image/png&TIME=2024-01-01/2024-01-31&MAXCC=20",
+        "wms_url": "https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=NDVI-L2A&BBOX=0,0,1,1&CRS=EPSG:4326&WIDTH=500&HEIGHT=500&FORMAT=image/png&TIME=2024-01-01/2024-01-31&MAXCC=20",
         "layer": "NDVI-L2A",
         "date_range": "2024-01-01 to 2024-01-31",
         "cloud_coverage": "20",

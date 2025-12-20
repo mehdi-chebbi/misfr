@@ -26,67 +26,134 @@ export default function StatisticsTab({
   const [endDate, setEndDate] = useState('2023-08-31')
 
   // Available indices with descriptions
-  const indices = [
-    { 
-      id: 'NDVI', 
-      name: 'Normalized Difference Vegetation Index', 
-      description: 'Measures vegetation health and density',
-      color: '#22c55e' // green-500
-    },
-    { 
-      id: 'NDWI', 
-      name: 'Normalized Difference Water Index', 
-      description: 'Detects water bodies and vegetation moisture',
-      color: '#3b82f6' // blue-500
-    },
-    { 
-      id: 'EVI', 
-      name: 'Enhanced Vegetation Index', 
-      description: 'Improved vegetation index with atmospheric correction',
-      color: '#10b981' // emerald-500
-    },
-    { 
-      id: 'NDSI', 
-      name: 'Normalized Difference Snow Index', 
-      description: 'Detects snow cover and snow melt',
-      color: '#06b6d4' // cyan-500
-    },
-    { 
-      id: 'NBR', 
-      name: 'Normalized Burn Ratio', 
-      description: 'Detects burn scars and vegetation stress',
-      color: '#f97316' // orange-500
-    },
-    { 
-      id: 'SAVI', 
-      name: 'Soil Adjusted Vegetation Index', 
-      description: 'Vegetation index adjusted for soil brightness',
-      color: '#84cc16' // lime-500
-    },
-    { 
-      id: 'LAI', 
-      name: 'Leaf Area Index', 
-      description: 'One-sided green leaf area per unit ground surface area',
-      color: '#8b5cf6' // violet-500
-    }
-  ]
+const indices = [
+  { 
+    id: 'NDVI', 
+    name: 'Normalized Difference Vegetation Index', 
+    description: 'Measures vegetation health and density',
+    color: '#22c55e' // green-500
+  },
+  { 
+    id: 'NDWI', 
+    name: 'Normalized Difference Water Index', 
+    description: 'Detects water bodies and vegetation moisture',
+    color: '#3b82f6' // blue-500
+  },
+  { 
+    id: 'EVI', 
+    name: 'Enhanced Vegetation Index', 
+    description: 'Improved vegetation index with atmospheric correction',
+    color: '#10b981' // emerald-500
+  },
+  { 
+    id: 'NDSI', 
+    name: 'Normalized Difference Snow Index', 
+    description: 'Detects snow cover and snow melt',
+    color: '#06b6d4' // cyan-500
+  },
+  { 
+    id: 'NBR', 
+    name: 'Normalized Burn Ratio', 
+    description: 'Detects burn scars and vegetation stress',
+    color: '#f97316' // orange-500
+  },
+  { 
+    id: 'SAVI', 
+    name: 'Soil Adjusted Vegetation Index', 
+    description: 'Vegetation index adjusted for soil brightness',
+    color: '#84cc16' // lime-500
+  },
+  { 
+    id: 'LAI', 
+    name: 'Leaf Area Index', 
+    description: 'One-sided green leaf area per unit ground surface area',
+    color: '#8b5cf6' // violet-500
+  },
 
+  // — NEW INDICES
+  { 
+    id: 'OSAVI', 
+    name: 'Optimized Soil Adjusted Vegetation Index',
+    description: 'Reduced soil influence index',
+    color: '#a3e635' // lime-400
+  },
+  { 
+    id: 'NDRE', 
+    name: 'Normalized Difference Red Edge Index',
+    description: 'Sensitive to chlorophyll and plant stress',
+    color: '#059669' // teal-600
+  },
+  { 
+    id: 'NDBI', 
+    name: 'Normalized Difference Built-Up Index',
+    description: 'Detects urban and built areas',
+    color: '#f87171' // red-400
+  },
+  { 
+    id: 'BSI', 
+    name: 'Bare Soil Index',
+    description: 'Highlights bare and sparsely vegetated soil',
+    color: '#fbbf24' // amber-400
+  },
+  { 
+    id: 'TRUE_COLOR', 
+    name: 'True Color Composite',
+    description: 'Visual natural color view (RGB)',
+    color: '#e5e7eb' // gray-200
+  },
+  { 
+    id: 'FALSE_COLOR', 
+    name: 'False Color Composite',
+    description: 'False color highlighting vegetation',
+    color: '#9333ea' // purple-600
+  },
+  { 
+    id: 'FALSE_COLOR_URBAN', 
+    name: 'False Color (Urban)',
+    description: 'False color emphasizing built-up areas',
+    color: '#ef4444' // red-500
+  },
+  { 
+    id: 'EVI-CUSTOM', 
+    name: 'Enhanced Vegetation Index (Custom)',
+    description: 'User-defined variation of EVI',
+    color: '#0ea5e9' // sky-500
+  },
+  { 
+    id: 'SAVI-CUSTOM', 
+    name: 'Soil Adjusted Vegetation Index (Custom)',
+    description: 'User-defined SAVI variant',
+    color: '#84cc16' // lime-500
+  },
+  { 
+    id: 'NDWIIII', 
+    name: 'NDWI (Alternate Water Index)',
+    description: 'Alternative water content index',
+    color: '#3b82f6' // blue-500
+  },
+  { 
+    id: 'FARPAR', 
+    name: 'FAPAR (Absorbed PAR)',
+    description: 'Fraction of absorbed photosynthetically active radiation',
+    color: '#16a34a' // green-600
+  },
+  { 
+    id: 'NBR_RAW', 
+    name: 'Raw Normalized Burn Ratio',
+    description: 'Unprocessed burn ratio output',
+    color: '#f97316' // orange-500
+  },
+  { 
+    id: 'DEFORESTATION', 
+    name: 'Deforestation Indicator',
+    description: 'Forest loss/change detection metric',
+    color: '#991b1b' // red-900
+  }
+]
   const handleIndexChange = (indexId: string) => {
     setSelectedIndex(indexId)
   }
 
-  const getIndexColor = (indexKey: string): string => {
-    const colors: { [key: string]: string } = {
-      'NDVI': '#22c55e',      // green-500
-      'NDWI': '#3b82f6',     // blue-500
-      'EVI': '#10b981',      // emerald-500
-      'NDSI': '#06b6d4',      // cyan-500
-      'NBR': '#f97316',      // orange-500
-      'SAVI': '#84cc16',     // lime-500
-      'LAI': '#8b5cf6'       // violet-500
-    }
-    return colors[indexKey] || '#6b7280' // gray-500 default
-  }
 
   const handleLoadStatistics = () => {
     if (!hasDrawnArea) {
@@ -146,7 +213,6 @@ export default function StatisticsTab({
     <div className="space-y-3">
       <div>
         <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center space-x-2">
-          <span className="text-xl">📊</span>
           <span>Statistical Analysis</span>
         </h3>
         
@@ -154,7 +220,6 @@ export default function StatisticsTab({
           {/* Indices Selection */}
           <div>
             <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
-              <span>🔬</span>
               <span>Select Index</span>
             </label>
             <select 
@@ -175,7 +240,6 @@ export default function StatisticsTab({
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
-                <span>📅</span>
                 <span>Start Date</span>
               </label>
               <input 
@@ -187,7 +251,6 @@ export default function StatisticsTab({
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center space-x-2">
-                <span>📅</span>
                 <span>End Date</span>
               </label>
               <input 
@@ -221,7 +284,7 @@ export default function StatisticsTab({
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
-                <span>📈 Generate Time Series</span>
+                <span> Generate Time Series</span>
               </>
             )}
           </button>

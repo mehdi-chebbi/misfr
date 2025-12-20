@@ -52,6 +52,7 @@ else:
 
 # Index configurations
 INDICES_CONFIG = {
+    # Original indices
     'NDVI': {
         'name': 'Normalized Difference Vegetation Index',
         'description': 'Measures vegetation health and density',
@@ -74,7 +75,7 @@ INDICES_CONFIG = {
         'name': 'Normalized Difference Snow Index',
         'description': 'Detects snow cover and snow melt',
         'formula': '(GREEN - SWIR) / (GREEN + SWIR)',
-        'bands': ['B11', 'B12']
+        'bands': ['B3', 'B11']
     },
     'NBR': {
         'name': 'Normalized Burn Ratio',
@@ -91,10 +92,91 @@ INDICES_CONFIG = {
     'LAI': {
         'name': 'Leaf Area Index',
         'description': 'One-sided green leaf area per unit ground surface area',
-        'formula': '3.618 * EVI - 0.118',  # Empirical relationship
+        'formula': '3.618 * EVI - 0.118',
         'bands': ['B8', 'B4', 'B2']
+    },
+
+    # New indices
+    'OSAVI': {
+        'name': 'Optimized Soil Adjusted Vegetation Index',
+        'description': 'Reduced soil influence index',
+        'formula': '(NIR - RED) / (NIR + RED + 0.16)',
+        'bands': ['B8', 'B4']
+    },
+    'NDRE': {
+        'name': 'Normalized Difference Red Edge Index',
+        'description': 'Sensitive to chlorophyll and plant stress',
+        'formula': '(NIR - RED_EDGE) / (NIR + RED_EDGE)',
+        'bands': ['B8', 'B5']
+    },
+    'NDBI': {
+        'name': 'Normalized Difference Built-Up Index',
+        'description': 'Detects urban and built areas',
+        'formula': '(SWIR - NIR) / (SWIR + NIR)',
+        'bands': ['B11', 'B8']
+    },
+    'BSI': {
+        'name': 'Bare Soil Index',
+        'description': 'Highlights bare and sparsely vegetated soil',
+        'formula': '((SWIR + RED) - (NIR + BLUE)) / ((SWIR + RED) + (NIR + BLUE))',
+        'bands': ['B11', 'B4', 'B8', 'B2']
+    },
+    'TRUE_COLOR': {
+        'name': 'True Color Composite',
+        'description': 'Visual natural color view (RGB)',
+        'formula': 'RGB_VIEW',
+        'bands': ['B4', 'B3', 'B2']
+    },
+    'FALSE_COLOR': {
+        'name': 'False Color Composite',
+        'description': 'False color highlighting vegetation',
+        'formula': 'RGB_VIEW',
+        'bands': ['B8', 'B4', 'B3']
+    },
+    'FALSE_COLOR_URBAN': {
+        'name': 'False Color (Urban)',
+        'description': 'False color emphasizing built-up areas',
+        'formula': 'RGB_VIEW',
+        'bands': ['B11', 'B8', 'B2']
+    },
+    'EVI-CUSTOM': {
+        'name': 'Enhanced Vegetation Index (Custom)',
+        'description': 'User-defined variation of EVI',
+        'formula': '2.5 * ((NIR - RED) / (NIR + 6 * RED - 7.5 * BLUE + 1))',
+        'bands': ['B8', 'B4', 'B2']
+    },
+    'SAVI-CUSTOM': {
+        'name': 'Soil Adjusted Vegetation Index (Custom)',
+        'description': 'User-defined SAVI variant',
+        'formula': '((NIR - RED) / (NIR + RED + L)) * (1 + L)',
+        'bands': ['B8', 'B4']
+    },
+    'NDWIIII': {
+        'name': 'NDWI (Alternate Water Index)',
+        'description': 'Alternative water content index',
+        'formula': '(GREEN - SWIR) / (GREEN + SWIR)',
+        'bands': ['B3', 'B11']
+    },
+    'FARPAR': {
+        'name': 'FAPAR (Absorbed PAR)',
+        'description': 'Fraction of absorbed photosynthetically active radiation',
+        'formula': 'MODEL_DERIVED',
+        'bands': []
+    },
+    'NBR_RAW': {
+        'name': 'Raw Normalized Burn Ratio',
+        'description': 'Unprocessed burn ratio output',
+        'formula': '(NIR - SWIR) / (NIR + SWIR)',
+        'bands': ['B8', 'B12']
+    },
+    'DEFORESTATION': {
+        'name': 'Deforestation Indicator',
+        'description': 'Forest loss/change detection metric',
+        'formula': 'CHANGE_DETECTION_BASED',
+        'bands': []
     }
 }
+
 
 def calculate_indices(image: ee.Image, selected_indices: List[str]) -> ee.Image:
     """
@@ -1067,7 +1149,7 @@ def download_comparison_images():
         image2_path = os.path.join(comparison_dir, image2_filename)
         
         # Construct WMS URLs for both dates
-        base_wms_url = "https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604"
+        base_wms_url = "https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c"
         
         # For date1 range
         image1_url = f"{base_wms_url}?" \
@@ -1208,7 +1290,7 @@ def generate_cinema_series():
         
         # Generate unique filenames and prepare download tasks
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-        base_wms_url = "https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604"
+        base_wms_url = "https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c"
         
         # Prepare all download tasks
         download_tasks = []

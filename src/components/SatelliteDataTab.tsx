@@ -50,12 +50,30 @@ export default function SatelliteDataTab({
     onLoadWmsLayer({ layer, startDate, endDate, cloudPercentage })
   }
 
-  const dataLayers = [
-    { value: 'NDVI-L2A', label: 'NDVI - Vegetation Index' },
-    { value: 'GEOLOGY', label: 'Geology - Geological Data' },
-    { value: 'LAI_SAVI', label: 'LAI/SAVI - Leaf Area Index' },
-    { value: 'MOISTURE_INDEX', label: 'Moisture Index - Soil Moisture' }
-  ]
+ const dataLayers = [
+  { value: 'NDVI-L2A', label: 'NDVI - Vegetation Index' },
+  { value: 'GEOLOGY', label: 'Geology - Geological Data' },
+  { value: 'LAI_SAVI', label: 'LAI/SAVI - Leaf Area Index' },
+  { value: 'MOISTURE_INDEX', label: 'Moisture Index - Soil Moisture' },
+
+  { value: 'TRUE_COLOR', label: 'True Color - Natural View (RGB)' },
+  { value: 'FALSE_COLOR', label: 'False Color - Vegetation Highlight' },
+  { value: 'FALSE_COLOR_URBAN', label: 'False Color (Urban) - Built-Up Areas' },
+
+  { value: 'EVI-CUSTOM', label: 'EVI - Enhanced Vegetation Index' },
+  { value: 'SAVI-CUSTOM', label: 'SAVI - Soil Adjusted Vegetation Index' },
+  { value: 'OSAVI', label: 'OSAVI - Optimized Soil Adjusted Vegetation Index' },
+  { value: 'NDRE', label: 'NDRE - Red Edge Vegetation Index' },
+
+  { value: 'FARPAR', label: 'FAPAR - Photosynthetically Active Radiation' },
+  { value: 'NDWIIII', label: 'NDWI - Water Content Index' },
+
+  { value: 'NDBI', label: 'NDBI - Built-Up Area Index' },
+  { value: 'BSI', label: 'BSI - Bare Soil Index' },
+
+  { value: 'NBR_RAW', label: 'NBR - Burn Ratio (Raw)' },
+  { value: 'DEFORESTATION', label: 'Deforestation - Forest Loss Detection' },
+]
 
   return (
     <div className="space-y-3">

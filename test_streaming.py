@@ -10,7 +10,7 @@ def test_streaming():
     
     # Test data (using a simple WMS URL for testing)
     test_data = {
-        "wms_url": "https://sh.dataspace.copernicus.eu/ogc/wms/2e44e6fc-1f1c-4258-bd09-8a15c317f604?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=NDVI-L2A&BBOX=31.7629,9.7998,32.1629,10.2651&CRS=EPSG:4326&WIDTH=2500&HEIGHT=2500&FORMAT=image/png&TIME=2024-01-15T00:00:00Z/2024-02-15T00:00:00Z&MAXCC=25",
+        "wms_url": "https://sh.dataspace.copernicus.eu/ogc/wms/3bd4722b-13ea-4bab-9825-4f5f4f71240c?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=NDVI-L2A&BBOX=31.7629,9.7998,32.1629,10.2651&CRS=EPSG:4326&WIDTH=2500&HEIGHT=2500&FORMAT=image/png&TIME=2024-01-15T00:00:00Z/2024-02-15T00:00:00Z&MAXCC=25",
         "layer": "NDVI",
         "date_range": "Jan 15, 2024 to Feb 15, 2024",
         "cloud_coverage": "25%"

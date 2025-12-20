@@ -43,10 +43,10 @@ export default function BaseMapTab({
   ]
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div>
-        <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center space-x-2">
-          <span className="text-2xl">🗺️</span>
+        <h3 className="text-lg font-bold text-gray-800 mb-3 flex items-center space-x-2">
+          <span className="text-xl">🗺️</span>
           <span>Choose Base Map</span>
         </h3>
         
@@ -78,7 +78,7 @@ export default function BaseMapTab({
                   )}
                 </div>
                 <div className="p-3">
-                  <div className="text-sm font-semibold text-gray-900 text-center break-words">{map.name}</div>
+                  <div className="text-xs font-semibold text-gray-900 text-center break-words">{map.name}</div>
                 </div>
               </button>
             ))}

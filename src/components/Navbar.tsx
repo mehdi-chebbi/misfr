@@ -11,13 +11,13 @@ export default function Navbar() {
   const { user, logout, loading } = useAuth()
 
   const navItems = [
-    { name: 'Home', href: '/', icon: '🏡' },
-    { name: 'Geoportal', href: '/map', icon: '🗺️' },
-    { name: 'Forum', href: '/forum', icon: '💬' },
-    { name: 'AI Chat', href: '/ai-chat', icon: '🤖' },
-    { name: 'Ecosystems', href: '/ecosystems', icon: '🌍' },
-    { name: 'Capabilities', href: '/capabilities', icon: '⚡' },
-    { name: 'About', href: '/#features', icon: '🌳' }
+    { name: 'Home', href: '/', icon: '' },
+    { name: 'Geoportal', href: '/map', icon: '' },
+    { name: 'Forum', href: '/forum', icon: '' },
+    { name: 'AI Chat', href: '/ai-chat', icon: '' },
+    { name: 'Ecosystems', href: '/ecosystems', icon: '' },
+    { name: 'Capabilities', href: '/capabilities', icon: '' },
+    { name: 'About', href: '/#features', icon: '' }
   ]
 
   const handleLogout = async () => {
